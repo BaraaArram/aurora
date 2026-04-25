@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DM Reel Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <h1>DM Reel Downloader</h1>
+      <p class="hint">Choose a mode, then open the matching Instagram page.</p>
+
+      <label>
+        Mode
+        <select id="downloadMode">
+          <option value="dm-range">DM Reels (Date Range)</option>
+          <option value="normal-reels">Normal Reels (Count)</option>
+        </select>
+      </label>
+
+      <div id="dateRangeGroup">
+        <label>
+          Start date
+          <input id="startDate" type="date" required />
+        </label>
+
+        <label>
+          End date
+          <input id="endDate" type="date" required />
+        </label>
+      </div>
+
+      <div id="reelsCountGroup" style="display:none;">
+        <label>
+          Number of reels to download
+          <input id="reelsCount" type="number" min="1" max="500" value="10" />
+        </label>
+
+        <label>
+          Max scroll steps (optional)
+          <input id="maxScrollPasses" type="number" min="10" max="3000" placeholder="Auto" />
+        </label>
+
+        <label>
+          Scroll speed
+          <select id="speedSelect">
+            <option value="balanced">Balanced (Default)</option>
+            <option value="fast">⚡ Fast</option>
+            <option value="safe">🐢 Safe</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Download folder (inside Downloads)
+        <input id="downloadFolder" type="text" value="instagram-reels" maxlength="120" />
+      </label>
+
+      <label class="checkboxRow">
+        <input id="askWhereToSave" type="checkbox" />
+        Ask where to save each file
+      </label>
+
+      <div class="locationActions">
+        <button id="openLocationBtn" type="button" class="secondaryBtn">Open Location</button>
+        <button id="selectLocationBtn" type="button" class="secondaryBtn">Select Location</button>
+      </div>
+
+      <p id="modeHint" class="hint">DM mode scans backward through the chat until it reaches your start date.</p>
+
+      <button id="runBtn">Find & Download Reels</button>
+      <div class="jobControls" id="jobControls" style="display:none;">
+        <button id="pauseBtn" type="button" class="pauseBtn">⏸ Pause</button>
+        <button id="cancelBtn" type="button" class="cancelBtn">✕ Cancel</button>
+      </div>
+      <button id="debugBtn" type="button" class="secondaryBtn" style="margin-top:8px;">Debug Scan Snapshot</button>
+
+      <section class="progressPanel" aria-live="polite">
+        <div class="progressBlock">
+          <div class="progressHead">
+            <span>Scanning chat</span>
+            <span id="scanProgressLabel">0%</span>
+          </div>
+          <div class="progressTrack">
+            <div id="scanProgressFill" class="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="progressBlock">
+          <div class="progressHead">
+            <span>Downloading reels</span>
+            <span id="downloadProgressLabel">0%</span>
+          </div>
+          <div class="progressTrack">
+            <div id="downloadProgressFill" class="progressFill download"></div>
+          </div>
+        </div>
+
+        <ul id="activityList" class="activityList"></ul>
+        <div id="activityEmpty" class="activityEmpty">No activity yet.</div>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <p id="statusText">Idle</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
